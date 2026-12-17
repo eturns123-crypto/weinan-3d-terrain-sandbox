@@ -1,76 +1,68 @@
 # 渭南 3D 地形沙盘 · Weinan 3D Terrain Sandbox
 
-单文件 WebGL 三维行政区沙盘：真实高程起伏 + 卫星底图 + 行政区高亮 + 星空网格天幕，双击 HTML 即可运行，无需服务器、无需安装。
+**把一个地级市做成能转、能点、能看起伏的三维沙盘；换任何城市只要五分钟。**
 
-![license](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)
-![price](https://img.shields.io/badge/商业授权-4.99%20元%2F份-orange)
+Single-file WebGL 3D terrain sandbox for Chinese administrative divisions — real elevation, satellite basemap, clickable counties, star-field sky. No server, no build step, runs offline.
 
-## 目录内容
+[**▶ 在线直接玩 Live Demo**](https://eturns123-crypto.github.io/weinan-3d-terrain-sandbox/WEINAN-3D-TERRAIN.html) · [换城市工具 Map Asset Tool](https://eturns123-crypto.github.io/weinan-3d-terrain-sandbox/MAP-ASSET-TOOL.html)
 
-| 文件 | 说明 |
+![渭南市三维地形沙盘](docs/preview-1.jpg)
+
+![操作演示](docs/preview.gif)
+
+## 是什么
+
+- **成品沙盘**：渭南市 11 个县区，562 点真实市界轮廓，高程按灰度图真实起伏，不是贴平面的假 3D
+- **换城市工具**：上传高程图 + 卫星底图 + 行政区 GeoJSON，五分钟生成一份属于你所在城市的沙盘
+
+两个都是**单个 HTML 文件**，双击就跑，可以拷进 U 盘、塞进汇报材料、离线演示。
+
+## 功能
+
+| 控制项 | 说明 |
 | --- | --- |
-| `WEINAN-3D-TERRAIN.html` | 渭南市三维地形沙盘成品（约 9.7 MB，11 个县区，562 点真实市界轮廓） |
-| `MAP-ASSET-TOOL.html` | 地图素材替换工具 v1.7：换省市、换底图、换高程，一键生成属于你的沙盘 |
-| `CHANGELOG.md` | 素材工具版本记录 |
-| `LICENSE` | PolyForm Noncommercial License 1.0.0（禁止任何商业用途） |
+| 垂直起伏 | 地形高度倍率，0.5×–1.5× 实时可调 |
+| 土壤厚度 | 地图侧壁挤出厚度，即"切面"高度 |
+| 地图描边 | 轮廓描边宽度与颜色，5 种预设 |
+| 轮廓扫光 | 沿边界流动的光带，宽度／速度可调 |
+| 光照 | 强度与方位角 |
+| 云层 | 贴地雾气浓度与流速 |
+| 背景 | 透明／深色，暗色可调透明度 |
 
-## 两个文件分别做什么
+![控制面板](docs/preview-2.jpg)
 
-**`WEINAN-3D-TERRAIN.html`** —— 开箱即用的展示页
+其余交互：点击县区橙色高亮，悬停显示市／县名称标签，旋转、正北俯视、复位三档视角，星空／经纬网格天幕可整体关闭。
 
-- 400² 分段地形网格，按灰度高程图生成真实起伏
-- 3D 行政区轮廓描边 + 边线扫光
-- 点击县区高亮、悬停名称标签
-- 星空／经纬网格天幕、云层雾气、可调网格线粗细与颜色
-- 旋转、正北俯视、复位三档视角
+## 换城市怎么用
 
-**`MAP-ASSET-TOOL.html`** —— 换一个城市只要五分钟
+![换城市工具](docs/preview-3.jpg)
 
 1. 上传高程图（灰度 PNG，白高黑低）与卫星底图
-2. 「导入边界」选一份行政区 GeoJSON（如阿里 DataV 的 `xxxxxx_full.json`）
+2. 「导入边界」选一份行政区 GeoJSON（阿里 DataV：`https://geo.datav.aliyun.com/areas_v3/bound/{adcode}_full.json`）
 3. 逐个区县上传高亮选中图（可选，不上传则沿用底图）
-4. 「确认替换」→ 生成一份新的沙盘 HTML，可在新标签打开或直接下载
+4. 「确认替换」→ 生成新的沙盘 HTML，可在新标签打开或直接下载
 
-工具只产出**新的**地图文件，不会改动原始渭南沙盘。
+工具只产出**新文件**，永远不会改动原始沙盘。
 
 ## 技术要点
 
-- 纯前端单文件，Three.js + Canvas，无构建步骤、无后端
-- 行政区蒙版由 GeoJSON 栅格化生成，整体轮廓由像素追踪后重采样为 562 点
-- 蒙版坐标系自动贴合上传底图的实际取景（避免 GeoJSON 满铺与底图留白不一致导致的错位）
+- 纯前端单文件：Three.js + Canvas，无构建、无后端、可离线
+- 行政区蒙版由 GeoJSON 栅格化生成；整体轮廓由像素追踪后重采样为 562 点
+- 蒙版坐标系自动贴合上传底图的实际取景，避免 GeoJSON 满铺与底图留白不一致造成的错位
 - 标签锚点跟随蒙版重心，换省市后名称不飘
 
-## 授权 · 请先读这一段
+## License
 
-本项目采用 **PolyForm Noncommercial License 1.0.0**（见 `LICENSE`），核心就一句：**可以免费用来学习和玩，不许拿去赚钱。**
+[PolyForm Noncommercial License 1.0.0](LICENSE) — **free for personal study, hobby projects, schools, charities and public institutions. Commercial use is not granted by this license.**
 
-**✅ 免费（非商业）**
+> 免费：个人学习、研究、爱好项目；学校、公益组织、公立科研／卫健／环保机构、政府单位使用；保留 `LICENSE` 与版权声明即可分发副本。
+>
+> **商业使用需授权：4.99 元 / 份 / 项目**（公司业务、给客户做方案投标、接单交付、打包进产品或课程出售等）。一份授权对应一个项目，同一项目改多少次都算一份，不按人头收费。购买：在本仓库开一个标题含「商业授权」的 Issue，或私信 [@eturns123-crypto](https://github.com/eturns123-crypto)。
 
-- 个人学习、研究、试验、爱好项目
-- 公益组织、学校、公立科研／卫健／环保机构、政府单位使用
-- 在保留 `LICENSE` 与版权声明的前提下分发副本
+## 素材说明
 
-**💰 需要商业授权（4.99 元 / 份 / 项目）**
-
-以下任一情形，请先购买授权：
-
-- 公司内部业务使用，或给客户做方案、投标、汇报
-- 用于接单交付、外包项目、教学培训收费
-- 打包进你自己的产品、插件、模板、课程、SaaS 出售
-- 任何直接或间接产生收入的使用
-
-**购买方式**：在本仓库开一个标题含「商业授权」的 Issue，或通过 GitHub 私信 [@zhang-jun-feng](https://github.com/zhang-jun-feng)。付款后你会拿到一份写明授权范围（项目数、期限、是否可分发）的书面授权。
-
-> 商业授权不做「按人头」收费，一份授权对应一个项目；同一项目改多少次都算一份。
-
-## 素材与数据说明
-
-仓库里的成品内置了渲染所需的高程与卫星底图纹理，这些影像数据的权利归原始权利人（公开地理数据平台／影像提供方）。本仓库授权范围**只覆盖代码与渲染实现**，不含第三方影像的转授权；把它用于对外商业交付前，请自行确认底图素材的授权。
+成品内置渲染所需的高程与卫星影像纹理，影像权利归原始权利人（公开地理数据平台／影像提供方）。本仓库授权范围只覆盖代码与渲染实现，不含第三方影像的转授权。
 
 ## 版权
 
-Copyright (c) 2026 章军锋 (zhang-jun-feng)
-
-Required Notice: Copyright 2026 章军锋 (https://github.com/zhang-jun-feng)
-
-除 `LICENSE` 明确授予的权利外，作者保留全部权利。
+Copyright (c) 2026 章军锋 (eturns123-crypto) · Required Notice: Copyright 2026 章军锋 (https://github.com/eturns123-crypto)
