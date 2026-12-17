@@ -6,9 +6,9 @@ Single-file WebGL 3D terrain sandbox for Chinese administrative divisions — re
 
 [**▶ 在线直接玩 Live Demo**](https://eturns123-crypto.github.io/weinan-3d-terrain-sandbox/WEINAN-3D-TERRAIN.html) · [换城市工具 Map Asset Tool](https://eturns123-crypto.github.io/weinan-3d-terrain-sandbox/MAP-ASSET-TOOL.html)
 
-![渭南市三维地形沙盘](docs/preview-1.jpg)
+![渭南市三维地形沙盘](preview-1.jpg)
 
-![操作演示](docs/preview.gif)
+![操作演示](preview.gif)
 
 ## 是什么
 
@@ -29,13 +29,13 @@ Single-file WebGL 3D terrain sandbox for Chinese administrative divisions — re
 | 云层 | 贴地雾气浓度与流速 |
 | 背景 | 透明／深色，暗色可调透明度 |
 
-![控制面板](docs/preview-2.jpg)
+![控制面板](preview-2.jpg)
 
 其余交互：点击县区橙色高亮，悬停显示市／县名称标签，旋转、正北俯视、复位三档视角，星空／经纬网格天幕可整体关闭。
 
 ## 换城市怎么用
 
-![换城市工具](docs/preview-3.jpg)
+![换城市工具](preview-3.jpg)
 
 1. 上传高程图（灰度 PNG，白高黑低）与卫星底图
 2. 「导入边界」选一份行政区 GeoJSON（阿里 DataV：`https://geo.datav.aliyun.com/areas_v3/bound/{adcode}_full.json`）
